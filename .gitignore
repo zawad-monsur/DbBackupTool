@@ -1,0 +1,16 @@
+# Your real config - contains DB credentials. Never commit this.
+# Copy appsettings.example.json to appsettings.json and fill in your own values.
+appsettings.json
+
+# Build output
+bin/
+obj/
+
+# Logs written by the app itself
+*.log
+
+# Editor/OS cruft
+.vs/
+.vscode/
+*.user
+.DS_Store

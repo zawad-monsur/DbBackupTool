@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>DbBackupTool</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- appsettings.json (your real config, gitignored - won't exist on a fresh
+         clone) travels with the built exe so Task Scheduler can just point at the
+         .exe with no extra setup. appsettings.example.json ships too, as the
+         copy-and-edit starting point. -->
+    <None Update="appsettings.json" Condition="Exists('appsettings.json')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="appsettings.example.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
