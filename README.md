@@ -1,5 +1,19 @@
 # DbBackupTool
 
+[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)](#quick-start)
+[![Zero NuGet dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)](#-features)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/zawad-monsur/DbBackupTool/pulls)
+
+![Oracle](https://img.shields.io/badge/Oracle-F80000?logo=oracle&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+
 A free, open-source, cross-platform **.NET 8 console app** that automatically backs
 up the full schema and data of one or more databases on a schedule, keeping only
 the newest N backups. Point it at **Oracle, SQL Server, MySQL, MariaDB,
@@ -13,7 +27,7 @@ shells out to each database's own official, battle-tested backup tool
 (`exp`, `sqlcmd`, `mysqldump`, `pg_dump`, `mongodump`, `sqlite3`) and manages the
 scheduling glue and retention around them.
 
-## Features
+## 📦 Features
 
 - **Multiple database engines in one tool** — Oracle, SQL Server, MySQL, MariaDB,
   PostgreSQL, MongoDB, SQLite. Add a job per database in one config file.
@@ -34,21 +48,21 @@ scheduling glue and retention around them.
   silently kill an internal timer loop the way it could with a long-running daemon.
 - **Passwords kept off the process command line where the underlying tool supports
   it** (PostgreSQL's `PGPASSWORD` env var, temp credential files for MySQL/Oracle,
-  deleted immediately after use) — see [Security notes](#security-notes).
+  deleted immediately after use) — see [🔒 Security notes](#-security-notes).
 
-## Supported databases
+## 🗄️ Supported databases
 
 | Database | Native tool used | Notes |
 |---|---|---|
-| Oracle | `exp` (classic Export) | Deliberately not Data Pump (`expdp`) — see [why](#why-exp-not-expdp-for-oracle) |
-| SQL Server | `sqlcmd` (`BACKUP DATABASE`) | Has an important remote-path caveat — [read this](#sql-servers-remote-backup-caveat) |
-| MySQL | `mysqldump` | |
-| MariaDB | `mysqldump` | Wire-compatible with MySQL's dump format — use `DbType: "MariaDb"` or `"MySql"`, same config shape |
-| PostgreSQL | `pg_dump` (custom format) | |
-| MongoDB | `mongodump` | |
-| SQLite | `sqlite3` (`.backup` command) | Uses SQLite's official online backup API, safe against a live database |
+| 🔴 Oracle | `exp` (classic Export) | Deliberately not Data Pump (`expdp`) — see [why](#-why-exp-not-expdp-for-oracle) |
+| 🟦 SQL Server | `sqlcmd` (`BACKUP DATABASE`) | Has an important remote-path caveat — [read this](#️-sql-servers-remote-backup-caveat) |
+| 🐬 MySQL | `mysqldump` | |
+| 🟫 MariaDB | `mysqldump` | Wire-compatible with MySQL's dump format — use `DbType: "MariaDb"` or `"MySql"`, same config shape |
+| 🐘 PostgreSQL | `pg_dump` (custom format) | |
+| 🍃 MongoDB | `mongodump` | |
+| 📄 SQLite | `sqlite3` (`.backup` command) | Uses SQLite's official online backup API, safe against a live database |
 
-## Quick start
+## 🚀 Quick start
 
 1. Install the [.NET 8 SDK or Runtime](https://dotnet.microsoft.com/download) and
    whichever native tool(s) your database(s) need (see table above) on the machine
@@ -60,7 +74,7 @@ scheduling glue and retention around them.
    cp appsettings.example.json appsettings.json
    ```
 3. Edit `appsettings.json` — keep only the job(s) you need from the example, fill
-   in your real connection details. See [Configuration reference](#configuration-reference)
+   in your real connection details. See [⚙️ Configuration reference](#️-configuration-reference)
    below for every field.
 4. Build and run:
    ```bash
@@ -73,13 +87,13 @@ scheduling glue and retention around them.
    # or -r linux-x64 for a Linux target
    ```
 5. Check `{BackupFolder}\backup.log` (or the console) to confirm it worked, then
-   [schedule it](#scheduling) to run automatically.
+   [⏰ schedule it](#-scheduling) to run automatically.
 
 `appsettings.json` is gitignored on purpose — your real credentials never get
 committed even by accident. `appsettings.example.json` is the only config file
 this repo tracks.
 
-## How it works
+## ⚙️ How it works
 
 Each entry in `appsettings.json`'s `Jobs` array is one independent backup job:
 
@@ -112,13 +126,13 @@ its own `{BackupFolder}\backup.log`, tagged with its `Label`, so concurrent outp
 stays attributable. The process exits `0` only if every job succeeded, `1` if any
 failed — Task Scheduler/cron surface this directly in their own run history.
 
-## Configuration reference
+## ⚙️ Configuration reference
 
 Every job needs `Label`, `DbType`, `BackupFolder`, and the settings block matching
 `DbType`. `RetentionCount` defaults to 4 if omitted.
 
 <details>
-<summary><b>Oracle</b></summary>
+<summary><b>🔴 Oracle</b></summary>
 
 ```json
 "Oracle": {
@@ -135,7 +149,7 @@ package or a full Oracle Client install.
 </details>
 
 <details>
-<summary><b>SQL Server</b></summary>
+<summary><b>🟦 SQL Server</b></summary>
 
 ```json
 "SqlServer": {
@@ -152,7 +166,7 @@ Requires `sqlcmd` on `PATH`. **Read the caveat below before using this one.**
 </details>
 
 <details>
-<summary><b>MySQL / MariaDB</b></summary>
+<summary><b>🐬 MySQL / 🟫 MariaDB</b></summary>
 
 ```json
 "MySql": {
@@ -169,7 +183,7 @@ same settings shape, same tool.
 </details>
 
 <details>
-<summary><b>PostgreSQL</b></summary>
+<summary><b>🐘 PostgreSQL</b></summary>
 
 ```json
 "PostgreSql": {
@@ -186,7 +200,7 @@ selectively via `pg_restore`.
 </details>
 
 <details>
-<summary><b>MongoDB</b></summary>
+<summary><b>🍃 MongoDB</b></summary>
 
 ```json
 "MongoDb": {
@@ -204,7 +218,7 @@ unauthenticated instance.
 </details>
 
 <details>
-<summary><b>SQLite</b></summary>
+<summary><b>📄 SQLite</b></summary>
 
 ```json
 "Sqlite": {
@@ -216,7 +230,7 @@ Requires the `sqlite3` CLI on `PATH`. No host/port/credentials — SQLite is jus
 file.
 </details>
 
-## Why `exp`, not `expdp`, for Oracle
+## 🧩 Why `exp`, not `expdp`, for Oracle
 
 Oracle Data Pump (`expdp`) always writes its dump file **on the database server's
 own disk**, via a `DIRECTORY` object — getting that file onto a different machine
@@ -230,7 +244,7 @@ even though it's the "older" one. If your Oracle Instant Client only ships
 `expdp`/`impdp` (some newer Instant Client "Tools" packages dropped classic
 `exp`/`imp`), you'll need an older Instant Client version that still includes it.
 
-## SQL Server's remote-backup caveat
+## ⚠️ SQL Server's remote-backup caveat
 
 Read this before pointing the tool at a SQL Server database.
 
@@ -251,7 +265,7 @@ not yours. Oracle's `exp`, PostgreSQL's `pg_dump`, and MySQL's `mysqldump` don't
 have this problem — they stream the file back to the client (this tool), so their
 backup folders are always local from this app's perspective.
 
-## Security notes
+## 🔒 Security notes
 
 - `appsettings.json` holds plaintext credentials. It's gitignored here for a
   reason — never commit your real one.
@@ -275,7 +289,7 @@ backup folders are always local from this app's perspective.
   and (for SQL Server) the DB engine needs write access to `ServerSideBackupPath` —
   scope both as narrowly as your environment allows.
 
-## Scheduling
+## ⏰ Scheduling
 
 This app runs once and exits — it does not schedule itself.
 
@@ -296,19 +310,19 @@ doesn't need the `dotnet` prefix.)
 Either way, the exit code (`0`/`1`) is your immediate success/failure signal —
 `backup.log` next to each job's backups has the detail when something fails.
 
-## Adding another database engine
+## ➕ Adding another database engine
 
 Every engine is one class implementing `IBackupProvider`
 (`Task RunAsync(string backupDir, string fileBaseName, JobLog log, CancellationToken ct)`),
 registered in one `switch` in `Program.cs`. If you add support for something not
 listed above (Redis, Cassandra, DB2, whatever), a PR is welcome.
 
-## Contributing
+## 🤝 Contributing
 
 Issues and pull requests welcome — bug reports, a new database engine, a platform
 quirk this hasn't hit yet. Keep new providers consistent with the existing ones:
 shell out to the engine's own native tool, never hand-roll an export.
 
-## License
+## 📄 License
 
 [MIT](LICENSE) — use it, fork it, ship it internally, whatever you need.
